@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Phoenix AR Project</title>
 
+  <!-- A-Frame -->
   <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- AR.js -->
   <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
 
   <style>
@@ -17,41 +22,59 @@
       overflow: hidden;
       background: transparent;
     }
+
     .message {
       position: fixed;
-      z-index: 10;
-      top: 12px;
+      top: 15px;
       left: 50%;
       transform: translateX(-50%);
-      width: max-content;
-      max-width: 90%;
-      padding: 9px 13px;
-      border-radius: 8px;
-      background: rgba(0,0,0,.68);
+      z-index: 999;
+      width: 90%;
+      padding: 12px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.75);
       color: white;
-      font: 14px Arial, sans-serif;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
       text-align: center;
-      pointer-events: none;
     }
   </style>
 </head>
 
 <body>
-  <div class="message">Allow camera access, then point it at the Phoenix X marker.</div>
+
+  <div class="message">
+    Allow camera access, then point it at the Phoenix X marker.
+  </div>
 
   <a-scene
     embedded
     vr-mode-ui="enabled: false"
-    renderer="colorManagement: true; physicallyCorrectLights: true"
+    renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true"
     arjs="sourceType: webcam; debugUIEnabled: false;">
 
+    <!-- 3D Model -->
     <a-assets>
+
       <a-asset-item
         id="phoenixModel"
-        src="./Phoenix_3D_Model_Premium.glb">
+        src="./Phoenix_Realistic_Feather_Texture_V2%20(1).glb">
       </a-asset-item>
+
     </a-assets>
 
+    <!-- Lighting -->
+    <a-entity
+      light="type: ambient; color: #ffffff; intensity: 1.2">
+    </a-entity>
+
+    <a-entity
+      light="type: directional; color: #ffffff; intensity: 1.5"
+      position="2 4 3">
+    </a-entity>
+
+    <!-- Phoenix Marker -->
     <a-marker
       type="pattern"
       url="./phoenix-marker.patt"
@@ -60,17 +83,20 @@
       smoothTolerance="0.01"
       smoothThreshold="2">
 
-      <!-- The model was authored with Z as its up axis; rotate it to A-Frame's Y-up axis. -->
+      <!-- Phoenix Model -->
       <a-entity
         gltf-model="#phoenixModel"
         position="0 0 0"
         rotation="-90 0 0"
-        scale="0.25 0.25 0.25"
-        shadow="cast: true; receive: false">
+        scale="0.35 0.35 0.35">
       </a-entity>
+
     </a-marker>
 
+    <!-- Camera -->
     <a-entity camera></a-entity>
+
   </a-scene>
+
 </body>
 </html>
